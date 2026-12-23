@@ -59,7 +59,7 @@ tidy.pim <- function(x, conf.int = FALSE, conf.level = 0.95,
                         p.value = s@pr)
 
   if (conf.int) {
-    ci <- confint(x, level = conf.level) %>%
+    ci <- confint(x, level = conf.level) |>
       tibble::as_tibble(rownames = "term") |>
       rename(conf.low = `2.5 %`, conf.high = `97.5 %`)
     ret <- dplyr::left_join(ret, ci, by = "term")
