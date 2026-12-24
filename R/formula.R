@@ -38,14 +38,16 @@ setGeneric("formula")
 
 #' @method formula pim
 #' @export
-formula.pim <- function(x, orig=FALSE, ...){
-  if(orig) formula(x@formula) else x@formula
+formula.pim <- function(x, ...) {
+  x@formula@orig
 }
 
 #' @rdname formula
 setMethod("formula",
           signature="pim",
-          formula.pim)
+          function(x, orig = FALSE, ...) {
+            if (orig) formula(x@formula) else x@formula
+          })
 
 #' @method formula pim.formula
 #' @export
