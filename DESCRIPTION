@@ -73,6 +73,7 @@ Collate:
     'response.R'
     'sandwich.estimator.R'
     'summary.R'
+    'terms.R'
     'tidiers.R'
     'vcov.R'
     'vcov.estimators.R'
@@ -81,5 +82,5 @@ Collate:
 Suggests:
     testthat,
     MASS
-RoxygenNote: 7.3.3
 Encoding: UTF-8
+Config/roxygen2/version: 8.1.0

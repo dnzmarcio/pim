@@ -16,10 +16,12 @@
 #'
 setGeneric("confint")
 
+#' @rdname confint.pim
+#' @method confint pim
+#' @export
 confint.pim <- function(object, parm, level = 0.95, ...){
   # This code is almost literally copied from confint.default
   # because that one doesn't work with S4
-  # kinda stupid, but well...
   cf <- coef(object)
   pnames <- names(cf)
   if(missing(parm))
@@ -39,10 +41,11 @@ confint.pim <- function(object, parm, level = 0.95, ...){
   ci
 }
 
+#' @method confint pim.summary
+#' @export
 confint.pim.summary <- function(object, parm, level = 0.95, ...){
   # This code is almost literally copied from confint.default
   # because that one doesn't work with S4
-  # kinda stupid, but well...
   cf <- coef(object)
   pnames <- names(cf)
   if(missing(parm))

@@ -56,3 +56,14 @@ setMethod("nobs",
             nrow(object)
           })
 
+#' @rdname nobs
+#' @method nobs pim
+#' @export
+nobs.pim <- function(object, ...) {
+  stats4::nobs(penv(object))
+}
+
+#' @rdname nobs
+setMethod("nobs",
+          signature = "pim",
+          nobs.pim)
