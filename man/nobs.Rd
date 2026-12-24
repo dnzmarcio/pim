@@ -5,6 +5,8 @@
 \alias{nobs,pim.poset-method}
 \alias{nobs,matrix-method}
 \alias{nobs,data.frame-method}
+\alias{nobs.pim}
+\alias{nobs,pim-method}
 \title{Extract the number of observations}
 \usage{
 \S4method{nobs}{pim.environment}(object)
@@ -14,6 +16,10 @@
 \S4method{nobs}{matrix}(object)
 
 \S4method{nobs}{data.frame}(object)
+
+\method{nobs}{pim}(object, ...)
+
+\S4method{nobs}{pim}(object, ...)
 }
 \arguments{
 \item{object}{an object of the class \code{\link{pim.environment}} or \code{\link{pim.poset}}}

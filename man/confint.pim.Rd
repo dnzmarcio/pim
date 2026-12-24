@@ -10,6 +10,8 @@
 \usage{
 confint(object, parm, level = 0.95, ...)
 
+\method{confint}{pim}(object, parm, level = 0.95, ...)
+
 \S4method{confint}{pim}(object, parm, level = 0.95, ...)
 
 \S4method{confint}{pim.summary}(object, parm, level = 0.95, ...)
