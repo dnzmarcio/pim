@@ -59,14 +59,23 @@ tidy.pim <- function(x, conf.int = FALSE, conf.level = 0.95,
                         p.value = s@pr)
 
   if (conf.int) {
-    ci <- confint(x, level = conf.level) |>
-      tibble::as_tibble(rownames = "term") |>
-      rename(conf.low = `2.5 %`, conf.high = `97.5 %`)
+    ci <- confint(x, level = conf.level)
+    ci <- tibble::tibble(
+      term = rownames(ci),
+      conf.low = ci[, 1],
+      conf.high = ci[, 2]
+    )
+
     ret <- dplyr::left_join(ret, ci, by = "term")
   }
 
   if (expit) {
-    ret <- plogis(ret)
+    ret$estimate <- plogis(ret$estimate)
+
+    if (conf.int) {
+      ret$conf.low <- plogis(ret$conf.low)
+      ret$conf.high <- plogis(ret$conf.high)
+    }
   }
 
   ret
